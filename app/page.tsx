@@ -6,102 +6,103 @@ import DynamicBackground from "./components/DynamicBackground";
 import PartenairesCarousel from "./components/PartenairesCarousel";
 import { useRef, useEffect, useState } from "react";
 
+
+// --- Animation mot du h1 ---
+const words = [
+  { txt: "toutes", className: "w-purple" },
+  { txt: "chacune", className: "w-teal" },
+  { txt: "les femmes", className: "w-coral" },
+  { txt: "les mères", className: "w-pink" },
+  { txt: "les aînées", className: "w-amber" },
+  { txt: "les jeunes", className: "w-blue" },
+  { txt: "toutes", className: "w-purple" }, // pour boucle fluide
+];
+
+function WordSlot() {
+  const [current, setCurrent] = useState(0);
+  const slotRef = useRef<HTMLSpanElement>(null);
+  const trackRef = useRef<HTMLSpanElement>(null);
+
+  // Ajuste la largeur du slot pour éviter les sauts
+  useEffect(() => {
+    function setWidthAndHeight() {
+      if (!trackRef.current || !slotRef.current) return;
+      let maxW = 0;
+      let maxH = 0;
+      const items = Array.from(trackRef.current.querySelectorAll('.word-item'));
+      items.forEach(el => {
+        const rect = (el as HTMLElement).getBoundingClientRect();
+        if (rect.width > maxW) maxW = rect.width;
+        if (rect.height > maxH) maxH = rect.height;
+      });
+      slotRef.current.style.width = maxW + 'px';
+      slotRef.current.style.height = maxH + 'px';
+    }
+    setWidthAndHeight();
+    window.addEventListener('resize', setWidthAndHeight);
+    return () => window.removeEventListener('resize', setWidthAndHeight);
+  }, []);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrent(c => (c + 1) % (words.length - 1));
+    }, 2400);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Calculer la hauteur réelle d’un item pour un scroll fluide en pixels
+  const [itemHeight, setItemHeight] = useState(0);
+  useEffect(() => {
+    if (trackRef.current) {
+      const first = trackRef.current.querySelector('.word-item');
+      if (first) setItemHeight((first as HTMLElement).offsetHeight);
+    }
+  }, [trackRef, words]);
+
+  return (
+    <span
+      className="word-slot"
+      ref={slotRef}
+      aria-live="polite"
+      aria-atomic="true"
+      style={{ position: 'relative', overflow: 'hidden', display: 'inline-flex', alignItems: 'center', verticalAlign: 'middle' }}
+    >
+      <span
+        className="word-track"
+        ref={trackRef}
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          transition: 'transform 0.7s cubic-bezier(.77,0,.18,1)',
+          willChange: 'transform',
+          transform: `translateY(-${current * itemHeight}px)`
+        }}
+      >
+        {words.map((w, i) => (
+          <span
+            className={`word-item ${w.className}`}
+            key={i}
+            style={{
+              display: 'block',
+              whiteSpace: 'nowrap',
+              padding: '2px 20px',
+              borderRadius: 10,
+              lineHeight: 1.12,
+              fontStyle: 'italic',
+              fontWeight: 700,
+              fontSize: 'inherit',
+            }}
+          >
+            {w.txt}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
 export default function HomePage() {
   const imgContainerRef = useRef<HTMLDivElement>(null);
-
-  // --- Animation mot du h1 ---
-  const words = [
-    { txt: "toutes", className: "w-purple" },
-    { txt: "chacune", className: "w-teal" },
-    { txt: "les femmes", className: "w-coral" },
-    { txt: "les mères", className: "w-pink" },
-    { txt: "les aînées", className: "w-amber" },
-    { txt: "les jeunes", className: "w-blue" },
-    { txt: "toutes", className: "w-purple" }, // pour boucle fluide
-  ];
-
-  function WordSlot() {
-    const [current, setCurrent] = useState(0);
-    const slotRef = useRef<HTMLSpanElement>(null);
-    const trackRef = useRef<HTMLSpanElement>(null);
-
-    // Ajuste la largeur du slot pour éviter les sauts
-    useEffect(() => {
-      function setWidthAndHeight() {
-        if (!trackRef.current || !slotRef.current) return;
-        let maxW = 0;
-        let maxH = 0;
-        const items = Array.from(trackRef.current.querySelectorAll('.word-item'));
-        items.forEach(el => {
-          const rect = (el as HTMLElement).getBoundingClientRect();
-          if (rect.width > maxW) maxW = rect.width;
-          if (rect.height > maxH) maxH = rect.height;
-        });
-        slotRef.current.style.width = maxW + 'px';
-        slotRef.current.style.height = maxH + 'px';
-      }
-      setWidthAndHeight();
-      window.addEventListener('resize', setWidthAndHeight);
-      return () => window.removeEventListener('resize', setWidthAndHeight);
-    }, []);
-
-    useEffect(() => {
-      const timer = setInterval(() => {
-        setCurrent(c => (c + 1) % (words.length - 1));
-      }, 2400);
-      return () => clearInterval(timer);
-    }, []);
-
-    // Calculer la hauteur réelle d’un item pour un scroll fluide en pixels
-    const [itemHeight, setItemHeight] = useState(0);
-    useEffect(() => {
-      if (trackRef.current) {
-        const first = trackRef.current.querySelector('.word-item');
-        if (first) setItemHeight((first as HTMLElement).offsetHeight);
-      }
-    }, [trackRef, words]);
-
-    return (
-      <span
-        className="word-slot"
-        ref={slotRef}
-        aria-live="polite"
-        aria-atomic="true"
-        style={{ position: 'relative', overflow: 'hidden', display: 'inline-flex', alignItems: 'center', verticalAlign: 'middle' }}
-      >
-        <span
-          className="word-track"
-          ref={trackRef}
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            transition: 'transform 0.7s cubic-bezier(.77,0,.18,1)',
-            willChange: 'transform',
-            transform: `translateY(-${current * itemHeight}px)`
-          }}
-        >
-          {words.map((w, i) => (
-            <span
-              className={`word-item ${w.className}`}
-              key={i}
-              style={{
-                display: 'block',
-                whiteSpace: 'nowrap',
-                padding: '2px 20px',
-                borderRadius: 10,
-                lineHeight: 1.12,
-                fontStyle: 'italic',
-                fontWeight: 700,
-                fontSize: 'inherit',
-              }}
-            >
-              {w.txt}
-            </span>
-          ))}
-        </span>
-      </span>
-    );
-  }
 
   return (
     <div style={{ position: 'relative', minHeight: '100vh', width: '100vw', overflowX: 'hidden', zIndex: 1 }}>
@@ -225,7 +226,17 @@ export default function HomePage() {
         `}</style>
       </section>
       <div style={{ marginTop: 64 }}>
-        <PartenairesCarousel autoPlay />
+        <PartenairesCarousel />
+      </div>
+      <div style={{ width: '100%', display: 'flex', justifyContent: 'center', margin: '40px 0' }}>
+        <Image
+          src="/image.png"
+          alt="Illustration Les Connectées"
+          width={600}
+          height={400}
+          style={{ maxWidth: '90vw', width: '100%', height: 'auto', borderRadius: 18, boxShadow: '0 4px 32px rgba(0,0,0,0.10)' }}
+          priority={false}
+        />
       </div>
     </div>
   );

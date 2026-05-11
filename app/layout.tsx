@@ -31,6 +31,9 @@ export default function RootLayout({
       lang="fr"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <link rel="icon" href="/image.png" type="image/png" />
+      </head>
       <body className="min-h-full flex flex-col" style={{position:'relative',overflowX:'hidden'}}>
         <DynamicBackground />
         <NavBar />

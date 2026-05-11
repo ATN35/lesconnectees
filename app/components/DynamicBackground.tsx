@@ -92,22 +92,23 @@ export default function DynamicBackground() {
       window.removeEventListener("resize", resize);
     };
   }, []);
+
   return (
     <canvas
       ref={canvasRef}
       id="canvas-bg"
       style={{
-        position: "fixed",
+        position: 'fixed',
         top: 0,
         left: 0,
-        width: "100vw",
-        height: "100vh",
+        width: '100vw',
+        height: '100vh',
         zIndex: -1,
-        pointerEvents: "none",
+        pointerEvents: 'none',
         opacity: 0.55,
       }}
-      width={typeof window !== "undefined" ? window.innerWidth : 1920}
-      height={typeof window !== "undefined" ? window.innerHeight : 1080}
+      width={1920}
+      height={1080}
     />
   );
 }
