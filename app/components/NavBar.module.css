@@ -1,0 +1,193 @@
+/* --- NAVBAR MODERNE GLASS --- */
+.navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: rgba(34,32,38,0.72);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 4px 24px rgba(24,23,26,0.10);
+  height: 80px;
+  padding: 0 7vw;
+  display: flex;
+  align-items: center;
+  transition: background .4s, box-shadow .4s;
+}
+.navbar-on-image {
+  position: absolute !important;
+  background: linear-gradient(90deg,rgba(24,23,26,0.82) 80%,rgba(24,23,26,0.18) 100%) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(12px);
+}
+.navContent {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.navBrand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-decoration: none;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  transition: filter .2s;
+}
+.navBrand:hover {
+  filter: brightness(1.15) drop-shadow(0 2px 12px var(--coral));
+}
+.navBrand img {
+  width: 170px !important;
+  height: 56px !important;
+  object-fit: contain;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 2px 16px rgba(224,92,47,0.08);
+  transition: box-shadow .2s;
+}
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 2.7rem;
+  transition: right .3s;
+}
+ .navLinks a {
+  color: #fff;
+  text-decoration: none !important;
+  font-size: 1.08rem;
+}
+.navLinks a:hover, .navLinks a:focus {
+  text-decoration: none !important;
+  font-weight: 600;
+  position: relative;
+  padding: 2px 0;
+  transition: color .2s;
+}
+.navLinkUnderline {
+  position: relative;
+}
+.navLinkUnderline::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -3px;
+  height: 2px;
+  background: var(--coral);
+  border-radius: 2px;
+  width: 0;
+  transition: width .3s;
+}
+.navLinkUnderline:hover {
+  color: var(--coral);
+}
+.navLinkUnderline:hover::after {
+  width: 100%;
+}
+
+.navCta {
+  border: 0;
+  line-height: 2.5;
+  padding: 0.35em 2.8em 0.35em 2.2em;
+  font-size: 1.22rem;
+  text-align: center;
+  color: white !important;
+  text-shadow: 1px 1px 1px black;
+  border-radius: 22px;
+  background-color: tomato;
+  background-image: linear-gradient(
+    to top left,
+    rgb(0 0 0 / 0.2),
+    rgb(0 0 0 / 0.2) 30%,
+    transparent
+  );
+  box-shadow:
+    0 4px 18px rgba(224,92,47,0.13),
+    inset 2px 2px 3px rgb(255 255 255 / 0.6),
+    inset -2px -2px 3px rgb(0 0 0 / 0.6);
+  transition: background .18s, box-shadow .18s, color .18s, transform .13s;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  user-select: none;
+  min-width: 0;
+  margin-left: 1.7rem;
+  text-decoration: none !important;
+}
+.navCta::after {
+  display: none !important;
+}
+.navCta:hover::after {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .navCta {
+    padding: 0.25em 1.3em 0.25em 1em;
+    font-size: 1.05rem;
+    margin-left: 0.7rem;
+    border-radius: 13px;
+  }
+  .navCta svg {
+    width: 1em;
+    height: 1em;
+  }
+}
+
+/* Burger menu */
+.navBurger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  gap: 6px;
+  z-index: 210;
+}
+.navBurger span {
+  display: block;
+  width: 28px;
+  height: 3px;
+  background: #fff;
+  border-radius: 2px;
+  transition: all .3s;
+}
+.navBurger.open span:nth-child(1) {
+  transform: translateY(10px) rotate(45deg);
+}
+.navBurger.open span:nth-child(2) {
+  opacity: 0;
+}
+.navBurger.open span:nth-child(3) {
+  transform: translateY(-10px) rotate(-45deg);
+}
+@media (max-width: 900px) {
+  .navLinks {
+    position: fixed;
+    top: 80px;
+    right: -100vw;
+    flex-direction: column;
+    background: rgba(24,23,26,0.98);
+    width: 100vw;
+    height: calc(100vh - 80px);
+    padding: 2.5rem 0 0 0;
+    gap: 2.2rem;
+    align-items: flex-start;
+    box-shadow: 0 1px 0 var(--border);
+    transition: right .3s;
+    z-index: 205;
+  }
+  .navLinks.navLinksOpen {
+    right: 0;
+  }
+  .navBurger {
+    display: flex;
+  }
+}

@@ -1,0 +1,29 @@
+.main {
+  min-height: 80vh;
+  padding: 48px 0 32px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(120deg, #fff7fa 0%, #ffe6f0 100%);
+}
+.title {
+  font-size: 2.7rem;
+  font-weight: 800;
+  color: #e05c2f;
+  margin-bottom: 1.5em;
+  letter-spacing: -1px;
+  text-align: center;
+  text-shadow: 0 2px 16px #ffd6c2aa;
+}
+.section {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 32px #ffd6c222;
+  padding: 2.2em 2.5em;
+  max-width: 700px;
+  width: 100%;
+  font-size: 1.18rem;
+  color: #22203a;
+  line-height: 1.7;
+  margin-bottom: 2em;
+}

@@ -1,0 +1,58 @@
+.carouselSection {
+  width: 100%;
+  padding: 2.5em 0 1.5em 0;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.carouselTitle {
+  font-size: 2.1rem;
+  font-weight: 700;
+  margin-bottom: 1.2em;
+  color: var(--coral, #e05c2f);
+  letter-spacing: -1px;
+  text-align: center;
+}
+.carouselTrackWrapper {
+  width: 100%;
+  overflow: hidden;
+  max-width: 900px;
+  position: relative;
+}
+.carouselTrack {
+  display: flex;
+  gap: 2.5em;
+  animation: scroll-x 18s linear infinite;
+}
+@keyframes scroll-x {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.carouselItem {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  padding: 0.5em 1.2em;
+  opacity: 0.85;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.carouselItem:hover {
+  opacity: 1;
+  transform: scale(1.07);
+  background: #f7f7f7;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(224,92,47,0.08);
+}
+.carouselItem img {
+  object-fit: contain;
+  width: auto;
+  height: 48px;
+  filter: grayscale(0.2);
+  transition: filter 0.2s;
+}
+.carouselItem:hover img {
+  filter: grayscale(0);
+}

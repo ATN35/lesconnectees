@@ -1,26 +1,45 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+.navbar-on-image {
+	position: absolute !important;
+	top: 0;
+	left: 0;
+	right: 0;
+	background: linear-gradient(90deg,rgba(24,23,26,0.62) 80%,rgba(24,23,26,0.08) 100%) !important;
+	box-shadow: none !important;
+}
+body.home-navbar-on-image .navbar {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	background: linear-gradient(90deg,rgba(24,23,26,0.62) 80%,rgba(24,23,26,0.08) 100%);
+	box-shadow: none;
+}
+body.home-navbar-on-image {
+	background: var(--cream);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+:root{
+	--ink:#18171A;
+	--ink2:#3D3B42;
+	--ink3:#7A7880;
+	--coral:#E05C2F;
+	--coral2:#F07A52;
+	--coral-pale:#FDF0EB;
+	--teal:#0E8A69;
+	--teal-pale:#E8F7F2;
+	--cream:#FAF8F4;
+	--warm:#F3F0E8;
+	--white:#FFFFFF;
+	--border:rgba(24,23,26,0.09);
+	--r:14px;
+	--r2:24px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+body{
+	font-family:'Plus Jakarta Sans',sans-serif;
+	background:var(--cream);
+	color:var(--ink);
+	line-height:1.65;
+	overflow-x:hidden;
 }
